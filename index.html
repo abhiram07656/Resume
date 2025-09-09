@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Resume Builder</title>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #2ecc71;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px 0;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+        
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0;
+            position: relative;
+        }
+        
+        .progress-bar::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background-color: #ddd;
+            z-index: -1;
+            transform: translateY(-50%);
+        }
+        
+        .progress-step {
+            width: 40px;
+            height: 40px;
+            background-color: #ddd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            position: relative;
+        }
+        
+        .progress-step.active {
+            background-color: var(--primary-color);
+        }
+        
+        .progress-step.completed {
+            background-color: var(--success-color);
+        }
+        
+        .step {
+            display: none;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .step.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .photo-upload {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .photo-preview {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary-color);
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+        
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--light-color);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .preview-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .preview-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .preview-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 30px;
+            border: 3px solid var(--primary-color);
+        }
+        
+        .preview-name {
+            font-size: 28px;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+        }
+        
+        .preview-contact {
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 5px;
+            margin: 20px 0 15px;
+        }
+        
+        .education-item, .experience-item {
+            margin-bottom: 20px;
+        }
+        
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .item-title {
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .item-date {
+            color: #666;
+        }
+        
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .skill-tag {
+            background-color: var(--light-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            color: var(--dark-color);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .preview-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .preview-photo {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Professional Resume Builder</h1>
+            <p>Create your perfect resume in just a few steps</p>
+        </header>
+        
+        <div class="progress-bar">
+            <div class="progress-step active" id="step1">1</div>
+            <div class="progress-step" id="step2">2</div>
+            <div class="progress-step" id="step3">3</div>
+            <div class="progress-step" id="step4">4</div>
+            <div class="progress-step" id="step5">5</div>
+        </div>
+        
+        <form id="resumeForm" enctype="multipart/form-data">
+            <!-- Step 1: Personal Info -->
+            <div class="step active" id="personalInfoStep">
+                <h2>Personal Information</h2>
+                
+                <div class="photo-upload">
+                    <img src="https://via.placeholder.com/150" alt="Profile Photo" class="photo-preview" id="photoPreview">
+                    <input type="file" id="photoUpload" accept="image/*" class="hidden">
+                    <p>Click on the photo to upload</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" name="firstName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" name="lastName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <input type="text" id="address" name="address" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="summary">Professional Summary</label>
+                    <textarea id="summary" name="summary" required></textarea>
+                </div>
+                
+                <div class="btn-group">
+                    <button type="button" class="btn btn-outline" disabled>Back</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+            
+            <!-- Step 2: Education -->
+            <div class="step" id="educationStep">
+                <h2>Education</h2>
+                <div id="educationFields">
+                    <div class="education-item">
+                        <div class="form-group">
+                            <label for="institution">Institution</label>
+                            <input type="text" name="institution[]" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="degree">Degree</label>
+                            <input type="text" name="degree[]" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="fieldOfStudy">Field of Study</label>
+                            <input type="text" name="fieldOfStudy[]" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="startYear">Start Year</label>
+                            <input type="text" name="startYear[]" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="endYear">End Year (or Expected)</label>
+                            <input type="text" name="endYear[]" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="educationDescription">Description</label>
+                            <textarea name="educationDescription[]"></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="button" class="btn btn-outline" onclick="addEducationField()">+ Add Another Education</button>
+                
+                <div class="btn-group">
+                    <button type="button" class="btn btn-outline" onclick="prevStep()">Back</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+            
+            <!-- Step 3: Experience -->
+            <div class="step" id="experienceStep">
+                <h2>Work Experience</h2>
+                <div id="experienceFields">
+                    <div class="experience-item">
+                        <div class="form-group">
+                            <label for="company">Company</label>
+                            <input type="text" name="company[]" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="position">Position</label>
+                            <input type="text" name="position[]" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="startDate">Start Date</label>
+                            <input type="text" name="startDate[]" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="endDate">End Date (or Present)</label>
+                            <input type="text" name="endDate[]" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="experienceDescription">Description</label>
+                            <textarea name="experienceDescription[]"></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="button" class="btn btn-outline" onclick="addExperienceField()">+ Add Another Experience</button>
+                
+                <div class="btn-group">
+                    <button type="button" class="btn btn-outline" onclick="prevStep()">Back</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+            
+            <!-- Step 4: Skills -->
+            <div class="step" id="skillsStep">
+                <h2>Skills</h2>
+                <div class="form-group">
+                    <label for="skills">Add your skills (comma separated)</label>
+                    <textarea id="skills" name="skills" placeholder="e.g., Python, JavaScript, Project Management"></textarea>
+                </div>
+                
+                <div class="btn-group">
+                    <button type="button" class="btn btn-outline" onclick="prevStep()">Back</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+            
+            <!-- Step 5: Preview -->
+            <div class="step" id="previewStep">
+                <h2>Preview Your Resume</h2>
+                <div class="preview-container" id="resumePreview">
+                    <!-- Preview will be generated here by JavaScript -->
+                </div>
+                
+                <div class="btn-group">
+                    <button type="button" class="btn btn-outline" onclick="prevStep()">Back</button>
+                    <button type="button" class="btn btn-primary" onclick="submitResume()">Save & Download</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 5;
+        
+        // Photo upload functionality
+        document.getElementById('photoPreview').addEventListener('click', function() {
+            document.getElementById('photoUpload').click();
+        });
+        
+        document.getElementById('photoUpload').addEventListener('change', function(e) {
+            if (e.target.files.length > 0) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    document.getElementById('photoPreview').src = event.target.result;
+                };
+                reader.readAsDataURL(e.target.files[0]);
+            }
+        });
+        
+        // Navigation functions
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                document.getElementById(`step${currentStep}`).classList.remove('active');
+                document.getElementById(`step${currentStep}`).classList.add('completed');
+                currentStep++;
+                document.getElementById(`step${currentStep}`).classList.add('active');
+                
+                // Hide all steps
+                document.querySelectorAll('.step').forEach(step => {
+                    step.classList.remove('active');
+                });
+                
+                // Show current step
+                let currentStepElement;
+                if (currentStep === 1) currentStepElement = document.getElementById('personalInfoStep');
+                else if (currentStep === 2) currentStepElement = document.getElementById('educationStep');
+                else if (currentStep === 3) currentStepElement = document.getElementById('experienceStep');
+                else if (currentStep === 4) currentStepElement = document.getElementById('skillsStep');
+                else if (currentStep === 5) {
+                    currentStepElement = document.getElementById('previewStep');
+                    generatePreview();
+                }
+                
+                currentStepElement.classList.add('active');
+                
+                // Update back button
+                const backButtons = document.querySelectorAll('.btn-outline');
+                backButtons.forEach(button => {
+                    if (currentStep === 1) {
+                        button.disabled = true;
+                    } else {
+                        button.disabled = false;
+                    }
+                });
+            }
+        }
+        
+        function prevStep() {
+            if (currentStep > 1) {
+                document.getElementById(`step${currentStep}`).classList.remove('active');
+                document.getElementById(`step${currentStep}`).classList.remove('completed');
+                currentStep--;
+                document.getElementById(`step${currentStep}`).classList.add('active');
+                
+                // Hide all steps
+                document.querySelectorAll('.step').forEach(step => {
+                    step.classList.remove('active');
+                });
+                
+                // Show current step
+                let currentStepElement;
+                if (currentStep === 1) currentStepElement = document.getElementById('personalInfoStep');
+                else if (currentStep === 2) currentStepElement = document.getElementById('educationStep');
+                else if (currentStep === 3) currentStepElement = document.getElementById('experienceStep');
+                else if (currentStep === 4) currentStepElement = document.getElementById('skillsStep');
+                else if (currentStep === 5) currentStepElement = document.getElementById('previewStep');
+                
+                currentStepElement.classList.add('active');
+                
+                // Update back button
+                const backButtons = document.querySelectorAll('.btn-outline');
+                backButtons.forEach(button => {
+                    if (currentStep === 1) {
+                        button.disabled = true;
+                    } else {
+                        button.disabled = false;
+                    }
+                });
+            }
+        }
+        
+        // Add education field
+        function addEducationField() {
+            const educationFields = document.getElementById('educationFields');
+            const newField = document.createElement('div');
+            newField.className = 'education-item';
+            newField.innerHTML = `
+                <hr style="margin: 20px 0;">
+                <div class="form-group">
+                    <label>Institution</label>
+                    <input type="text" name="institution[]" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Degree</label>
+                    <input type="text" name="degree[]" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Field of Study</label>
+                    <input type="text" name="fieldOfStudy[]" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Start Year</label>
+                    <input type="text" name="startYear[]" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>End Year (or Expected)</label>
+                    <input type="text" name="endYear[]" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="educationDescription[]"></textarea>
+                </div>
+                <button type="button" class="btn btn-outline" onclick="this.parentNode.remove()" style="margin-bottom: 20px;">Remove</button>
+            `;
+            educationFields.appendChild(newField);
+        }
+        
+        // Add experience field
+        function addExperienceField() {
+            const experienceFields = document.getElementById('experienceFields');
+            const newField = document.createElement('div');
+            newField.className = 'experience-item';
+            newField.innerHTML = `
+                <hr style="margin: 20px 0;">
+                <div class="form-group">
+                    <label>Company</label>
+                    <input type="text" name="company[]" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Position</label>
+                    <input type="text" name="position[]" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Start Date</label>
+                    <input type="text" name="startDate[]" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>End Date (or Present)</label>
+                    <input type="text" name="endDate[]" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="experienceDescription[]"></textarea>
+                </div>
+                <button type="button" class="btn btn-outline" onclick="this.parentNode.remove()" style="margin-bottom: 20px;">Remove</button>
+            `;
+            experienceFields.appendChild(newField);
+        }
+        
+        // Generate preview
+        function generatePreview() {
+            const form = document.getElementById('resumeForm');
+            const formData = new FormData(form);
+            const preview = document.getElementById('resumePreview');
+            
+            // Get personal info
+            const firstName = formData.get('firstName');
+            const lastName = formData.get('lastName');
+            const email = formData.get('email');
+            const phone = formData.get('phone');
+            const address = formData.get('address');
+            const summary = formData.get('summary');
+            const photo = document.getElementById('photoPreview').src;
+            
+            // Get education
+            const institutions = formData.getAll('institution[]');
+            const degrees = formData.getAll('degree[]');
+            const fieldsOfStudy = formData.getAll('fieldOfStudy[]');
+            const startYears = formData.getAll('startYear[]');
+            const endYears = formData.getAll('endYear[]');
+            const educationDescriptions = formData.getAll('educationDescription[]');
+            
+            // Get experience
+            const companies = formData.getAll('company[]');
+            const positions = formData.getAll('position[]');
+            const startDates = formData.getAll('startDate[]');
+            const endDates = formData.getAll('endDate[]');
+            const experienceDescriptions = formData.getAll('experienceDescription[]');
+            
+            // Get skills
+            const skillsText = formData.get('skills');
+            const skills = skillsText ? skillsText.split(',').map(skill => skill.trim()) : [];
+            
+            // Generate HTML for preview
+            let educationHTML = '';
+            for (let i = 0; i < institutions.length; i++) {
+                educationHTML += `
+                    <div class="education-item">
+                        <div class="item-header">
+                            <div class="item-title">${degrees[i]}, ${fieldsOfStudy[i]}</div>
+                            <div class="item-date">${startYears[i]} - ${endYears[i]}</div>
+                        </div>
+                        <div class="item-institution">${institutions[i]}</div>
+                        <div class="item-description">${educationDescriptions[i]}</div>
+                    </div>
+                `;
+            }
+            
+            let experienceHTML = '';
+            for (let i = 0; i < companies.length; i++) {
+                experienceHTML += `
+                    <div class="experience-item">
+                        <div class="item-header">
+                            <div class="item-title">${positions[i]}</div>
+                            <div class="item-date">${startDates[i]} - ${endDates[i]}</div>
+                        </div>
+                        <div class="item-company">${companies[i]}</div>
+                        <div class="item-description">${experienceDescriptions[i]}</div>
+                    </div>
+                `;
+            }
+            
+            let skillsHTML = '';
+            if (skills.length > 0) {
+                skillsHTML = '<div class="skills-list">';
+                skills.forEach(skill => {
+                    if (skill) {
+                        skillsHTML += `<span class="skill-tag">${skill}</span>`;
+                    }
+                });
+                skillsHTML += '</div>';
+            }
+            
+            preview.innerHTML = `
+                <div class="preview-header">
+                    <img src="${photo}" alt="Profile Photo" class="preview-photo">
+                    <div>
+                        <h1 class="preview-name">${firstName} ${lastName}</h1>
+                        <p class="preview-contact">${email} | ${phone}</p>
+                        <p class="preview-contact">${address}</p>
+                    </div>
+                </div>
+                
+                <h3 class="section-title">PROFESSIONAL SUMMARY</h3>
+                <p>${summary}</p>
+                
+                <h3 class="section-title">EDUCATION</h3>
+                ${educationHTML}
+                
+                <h3 class="section-title">EXPERIENCE</h3>
+                ${experienceHTML}
+                
+                <h3 class="section-title">SKILLS</h3>
+                ${skillsHTML}
+            `;
+        }
+        
+        // Submit resume
+        function submitResume() {
+            const form = document.getElementById('resumeForm');
+            const formData = new FormData(form);
+            
+            fetch('/generate-resume', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                if (response.ok) {
+                    return response.blob();
+                }
+                throw new Error('Network response was not ok.');
+            })
+            .then(blob => {
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'resume.pdf';
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(a);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('There was an error generating your resume. Please try again.');
+            });
+        }
+    </script>
+</body>
+</html>
